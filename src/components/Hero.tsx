@@ -24,22 +24,22 @@ export function Hero() {
             <div className="identity__text">
               <span className="identity__name">{PROFILE.name}</span>
               <span className="identity__meta">
-                {PROFILE.title} · {PROFILE.location}
+                {PROFILE.title} · {PROFILE.focus}
               </span>
               <span className="status">
                 <span className="status__dot" aria-hidden="true" />
-                {PROFILE.status}
+                {PROFILE.location} · {PROFILE.status}
               </span>
             </div>
           </div>
 
           <h1 id="hero-title" className="hero__title">
-            I build the platforms that <em>connect systems</em> at scale.
+            I build integration platforms, and the <em>AI agents</em> that ship them.
           </h1>
           <p className="hero__intro">{PROFILE.intro}</p>
 
           <div className="hero__ctas">
-            <a className="btn btn--primary" href="#work">
+            <a className="btn btn--primary" href="#ai">
               See the work <span aria-hidden="true">↓</span>
             </a>
             <a
@@ -65,7 +65,7 @@ export function Hero() {
           <canvas ref={canvasRef} />
           <span className="chip" style={{ top: '8%', left: '6%' }}>X12 → JSON</span>
           <span className="chip" style={{ top: '18%', right: '4%' }}>AS2 · SFTP</span>
-          <span className="chip" style={{ bottom: '24%', left: 0 }}>REST · SOAP</span>
+          <span className="chip" style={{ bottom: '24%', left: 0 }}>agent: build → validate ✓</span>
           <span className="chip chip--accent" style={{ bottom: '12%', right: '10%' }}>webhook · 200 OK</span>
         </div>
       </div>

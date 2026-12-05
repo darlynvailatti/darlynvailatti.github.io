@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Nav } from './components/Nav';
 import { Hero } from './components/Hero';
 import { Metrics } from './components/Metrics';
+import { AiWork } from './components/AiWork';
+import { Toolkit } from './components/Toolkit';
 import { Experience } from './components/Experience';
 import { Projects } from './components/Projects';
 import { Journey } from './components/Journey';
@@ -39,13 +41,15 @@ export default function App() {
 
   return (
     <>
-      <a className="skip-link" href="#work">Skip to experience</a>
+      <a className="skip-link" href="#ai">Skip to content</a>
       <Nav onOpenPalette={() => setPaletteOpen(true)} shortcut={SHORTCUT_LABEL} />
       <main>
         <Hero />
         <Metrics />
+        <AiWork />
         <Experience />
         <Projects />
+        <Toolkit />
         <Journey />
         <Contact shortcut={SHORTCUT_LABEL} />
       </main>

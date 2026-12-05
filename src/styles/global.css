@@ -981,6 +981,185 @@ kbd {
   }
 }
 
+/* ---------- Metric source ---------- */
+.metric__source {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fainter);
+}
+
+/* ---------- AI in production ---------- */
+.cases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.case {
+  flex: 1 1 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 32px;
+  border-radius: 20px;
+  border: 1px solid rgba(233, 236, 242, 0.1);
+  background:
+    radial-gradient(90% 80% at 100% 0%, var(--accent-soft), transparent 55%),
+    rgba(233, 236, 242, 0.02);
+}
+.case__meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--faint);
+}
+.case__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.case__summary {
+  margin: 0;
+  color: var(--ink-2);
+}
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.flow__step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-2);
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
+  background: rgba(11, 14, 20, 0.6);
+  /* Each step lights up in turn, like a message moving down the pipeline. */
+  animation: flow-step 3.6s ease-in-out infinite;
+}
+.flow__step:not(:last-child)::after {
+  content: '→';
+  margin-right: -2px;
+  color: var(--fainter);
+}
+.flow__step:last-child {
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+@keyframes flow-step {
+  0%,
+  30%,
+  100% {
+    border-color: var(--line-2);
+    box-shadow: none;
+  }
+  12% {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+}
+.case__outcome {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.case__value {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+.case__label {
+  color: var(--muted);
+}
+
+/* ---------- Experience impact ---------- */
+.panel__impact {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.panel__impact strong {
+  margin-right: 6px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ---------- Toolkit ---------- */
+.toolkit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 56px;
+}
+.skills {
+  flex: 1 1 560px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 28px 32px;
+}
+.skills__group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.skills__title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.certs {
+  flex: 0 1 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.certs__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.certs__list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.certs__name {
+  font-weight: 500;
+}
+.certs__meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--faint);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   :root {
@@ -1023,6 +1202,9 @@ kbd {
   }
   .contact {
     padding: 40px 24px;
+  }
+  .case {
+    padding: 24px 20px;
   }
   .trace-meta {
     text-align: left;

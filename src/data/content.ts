@@ -8,28 +8,68 @@ export const PROFILE = {
   fullName: 'Darlyn Anderson Vailatti',
   handle: 'darlyn.vailatti',
   title: 'Senior Software Engineer',
+  focus: 'Backend, ML & LLM systems',
   location: 'Adelaide, AU',
-  status: 'Currently building integration platforms at Shippo',
+  status: 'Shipping LLM and agentic systems to production',
   email: 'darlynvailatti@gmail.com',
   github: 'https://github.com/darlynvailatti',
   linkedin: 'https://www.linkedin.com/in/darlynvailatti/',
   intro:
-    'Senior software engineer with 10+ years designing distributed systems for logistics, finance and e-commerce. Based in Adelaide, shipping across time zones.',
+    'Senior software engineer with 10+ years designing and scaling distributed systems and integration platforms for logistics, finance and e-commerce. I bring LLMs and agentic engineering into production, and measure them by what they deliver.',
 };
 
 export interface Metric {
   label: string;
   value: string;
   unit: string;
+  source: string;
   /** SVG polyline points in a 64×18 box. */
   spark: string;
 }
 
 export const METRICS: Metric[] = [
-  { label: 'THROUGHPUT', value: '7M+', unit: 'logistics messages / month', spark: '0,14 8,12 16,13 24,9 32,10 40,6 48,7 56,3 64,4' },
-  { label: 'INTEGRATIONS', value: '1,500+', unit: 'active partner integrations', spark: '0,15 8,14 16,12 24,12 32,9 40,8 48,6 56,5 64,3' },
-  { label: 'COST', value: '−20%', unit: 'freight cost, 150+ branches', spark: '0,4 8,5 16,5 24,8 32,9 40,11 48,12 56,13 64,14' },
-  { label: 'IN PRODUCTION', value: '13 yrs', unit: 'building and running real systems', spark: '0,9 8,9 16,9 24,9 32,9 40,9 48,9 56,9 64,9' },
+  { label: 'AI LEVERAGE', value: '6×', unit: 'faster carrier integrations, 1.5 months → 1 week', source: 'Shippo', spark: '0,15 8,15 16,14 24,13 32,11 40,8 48,5 56,3 64,2' },
+  { label: 'SCALE', value: '7M+', unit: 'messages a month across 1,500+ integrations', source: 'Loadsmart', spark: '0,14 8,12 16,13 24,9 32,10 40,6 48,7 56,3 64,4' },
+  { label: 'COST', value: '−20%', unit: 'freight cost across 150+ branches', source: 'Cooperalfa', spark: '0,4 8,5 16,5 24,8 32,9 40,11 48,12 56,13 64,14' },
+  { label: 'EXPERIENCE', value: '10+ yrs', unit: 'building and running production systems', source: 'since 2013', spark: '0,9 8,9 16,9 24,9 32,9 40,9 48,9 56,9 64,9' },
+];
+
+/** Featured AI work: each is a short problem → approach → outcome case. */
+export interface AiCase {
+  id: string;
+  company: string;
+  years: string;
+  title: string;
+  summary: string;
+  /** The pipeline, left to right. */
+  flow: string[];
+  outcome: { value: string; label: string };
+  tags: string[];
+}
+
+export const AI_WORK: AiCase[] = [
+  {
+    id: 'agentic-factory',
+    company: 'Shippo',
+    years: '2025 — 2026',
+    title: 'An agentic carrier-integration factory',
+    summary:
+      'I designed the execution layer: AI agents take each new carrier spec through build and validation in isolated containers, and the result feeds a recipe-driven integration platform.',
+    flow: ['carrier spec', 'agent builds', 'agent validates', 'recipe platform'],
+    outcome: { value: '6×', label: 'faster delivery, from 1.5 months to 1 week per carrier' },
+    tags: ['AI agents', 'Isolated containers', 'Python', 'Kubernetes'],
+  },
+  {
+    id: 'llm-translators',
+    company: 'Loadsmart',
+    years: '2020 — 2025',
+    title: 'LLM-generated quote translators',
+    summary:
+      'One of the company’s first LLM applications. Instead of calling an LLM for every email, LLMs generate deterministic translators that read human-written, non-linear quote emails, deployed and monitored in production.',
+    flow: ['quote emails', 'LLM writes translator', 'deterministic parse', 'automated quote'],
+    outcome: { value: 'Automated', label: 'quoting, and it became a selling point for the product' },
+    tags: ['LLM code generation', 'Python', 'Datadog'],
+  },
 ];
 
 export interface Job {
@@ -43,40 +83,48 @@ export interface Job {
   start: string;
   end?: string;
   figure: string;
+  /** The headline delivery for this role. */
+  impact?: { value: string; label: string };
   bullets: string[];
   tags: string[];
 }
 
 export const JOBS: Job[] = [
   {
-    id: 'shippo', scene: 'recipes', company: 'Shippo', role: 'Backend Software Engineer',
-    location: 'San Francisco, US · remote', website: 'https://shippo.com/', start: '2025-11',
-    figure: 'legacy adapters snap into one recipe-driven layer',
+    id: 'shippo', scene: 'recipes', company: 'Shippo', role: 'Senior Backend Software Engineer',
+    location: 'San Francisco, US · remote', website: 'https://shippo.com/', start: '2025-11', end: '2026-04',
+    figure: 'agents build and validate each carrier, then it snaps into the platform',
+    impact: { value: '6×', label: 'faster carrier integrations' },
     bullets: [
-      'Building an agnostic, recipe-driven integration platform to replace a legacy adapter architecture',
-      'Supporting high-throughput e-commerce and freight workflows between shippers, carriers and customers',
-      'Owning scalability, reliability and observability as the platform grows',
+      'Designed the execution layer of an agentic carrier-integration factory: AI agents take each new carrier spec through build and validation in isolated containers',
+      'Cut carrier integration delivery from 1.5 months to 1 week',
+      'The factory feeds a recipe-driven, platform-agnostic integration platform that replaced a legacy adapter-based architecture',
+      'Supported high-throughput e-commerce and freight workflows connecting shippers, carriers and customers',
     ],
-    tags: ['Python', 'Django', 'Celery', 'AWS', 'Kubernetes', 'Terraform', 'New Relic'],
+    tags: ['AI agents', 'Python', 'Django', 'Celery', 'AWS', 'Kubernetes', 'Terraform', 'New Relic'],
   },
   {
-    id: 'loadsmart', scene: 'broker', company: 'Loadsmart', role: 'Full-Stack Software Engineer',
+    id: 'loadsmart', scene: 'broker', company: 'Loadsmart', role: 'Senior Full-Stack Software Engineer',
     location: 'Chicago, US · remote', website: 'https://loadsmart.com/', start: '2020-11', end: '2025-11',
     figure: 'the broker — throughput rises as you scroll',
+    impact: { value: '7M+', label: 'messages a month, 1,500+ integrations' },
     bullets: [
-      'Scaled an integration broker handling 7M+ logistics messages a month across 1,500+ active integrations',
+      'Led one of the company’s first LLM applications: LLM-generated deterministic translators for human-written quote emails, deployed and monitored with Datadog. It automated quoting and became a selling point',
+      'Scaled a high-throughput integration broker processing 7M+ logistics messages a month across 1,500+ active integrations',
       'Built a CLI so engineers define, test and deploy integrations as infrastructure-as-code',
-      'Shipped a React self-service onboarding tool that let non-technical users configure integrations',
+      'Delivered a React self-service onboarding tool so non-technical users configure integrations themselves, taking that work off engineering and support',
+      'Interoperability across FTP, SFTP, AS2 and HTTP with X12, XML, JSON and CSV over REST and SOAP',
     ],
-    tags: ['Python', 'React', 'AWS', 'Kubernetes', 'Datadog', 'X12 · AS2 · SFTP'],
+    tags: ['LLMs', 'Python', 'React', 'AWS', 'Kubernetes', 'Datadog', 'Terraform'],
   },
   {
     id: 'compass', scene: 'services', company: 'Compass UOL', role: 'Full-Stack Software Engineer',
     location: 'Chapecó, Brazil', website: 'https://compassuol.com.br/', start: '2019-10', end: '2020-11',
     figure: 'a monolith separates into independent services',
+    impact: { value: '30+', label: 'integrations for 100k+ customers' },
     bullets: [
-      'Built and maintained 30+ integrations around a rewards platform serving 100k+ customers',
-      'Delivered Spring Boot microservices with independent deployments',
+      'Built and maintained 30+ system integrations for a rewards platform used by 100k+ customers',
+      'Implemented Spring Boot microservices for scalability, resilience and independent deployment',
       'Contributed partner-facing features in Vue.js',
     ],
     tags: ['Java', 'Spring Boot', 'Vue.js', 'Microservices'],
@@ -85,21 +133,22 @@ export const JOBS: Job[] = [
     id: 'cooperalfa', scene: 'routes', company: 'Cooperalfa', role: 'Full-Stack Software Engineer',
     location: 'Chapecó, Brazil', website: 'https://www.cooperalfa.com.br/', start: '2015-08', end: '2019-10',
     figure: 'one depot routing freight to 150+ branches',
+    impact: { value: '−20%', label: 'freight cost across 150+ branches' },
     bullets: [
-      'Centralised freight operations for 150+ branches, cutting costs by 20%',
-      'Built Java EE, Spring and JPA systems for TMS and ERP domains',
-      'Introduced CI/CD pipelines for faster, more reliable delivery',
+      'Built a centralised logistics platform managing freight for 150+ branches, cutting costs by 20%',
+      'Developed Java EE applications (Spring, JPA) for logistics and finance, including TMS and ERP systems',
+      'Introduced CI/CD pipelines with Jenkins for logistics and finance systems',
     ],
     tags: ['Java', 'Spring', 'JPA', 'Jenkins'],
   },
   {
-    id: 'rotesma', scene: 'factory', company: 'Rotesma', role: 'I.T. Analyst',
+    id: 'rotesma', scene: 'factory', company: 'Rotesma', role: 'IT Analyst',
     location: 'Chapecó, Brazil', website: 'https://www.rotesma.com.br/', start: '2013-08', end: '2015-08',
     figure: 'the factory floor, tracked and reported',
     bullets: [
-      'Ran a full ERP across HR, manufacturing, CRM and accounting',
-      'Delivered BI reporting with SQL and iReport',
-      'Implemented industrial tracking of production flow',
+      'Managed a full ERP system across HR, manufacturing, CRM and accounting',
+      'Delivered BI reports with SQL and iReport, and bridged business and technical teams as a business analyst',
+      'Built an industrial tracking system to monitor production flow',
     ],
     tags: ['Java', 'SQL', 'BI', 'ERP'],
   },
@@ -138,15 +187,30 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+export const SKILLS: { group: string; items: string[] }[] = [
+  { group: 'AI & ML', items: ['Agentic workflows', 'LLM code generation', 'Claude Code', 'TensorFlow', 'scikit-learn', 'Pandas', 'NumPy', 'Jupyter'] },
+  { group: 'Languages', items: ['Python', 'Java', 'TypeScript', 'SQL'] },
+  { group: 'Cloud & data', items: ['AWS', 'Kubernetes', 'Terraform', 'Docker', 'PostgreSQL', 'Datadog', 'New Relic', 'RabbitMQ', 'Celery'] },
+  { group: 'Frameworks', items: ['Django', 'FastAPI', 'Spring Boot', 'React', 'Vue.js', 'Flask'] },
+  { group: 'Integration & delivery', items: ['REST', 'SOAP', 'X12 · EDI', 'AS2 · SFTP', 'CI/CD', 'Jenkins', 'GitLab', 'Agile'] },
+];
+
+export const CERTIFICATIONS = [
+  { title: 'Data Scientist & Machine Learning', issuer: 'Codecademy', date: '07/2024' },
+  { title: 'Microservices with Spring Cloud', issuer: 'Software Development Conference', date: '05/2020' },
+  { title: 'TDC — The Developer’s Conference', issuer: 'Florianópolis · Porto Alegre', date: '2019 · 2016' },
+  { title: 'APF — Software Analysis Measurement', issuer: 'Fatto Consultoria', date: '05/2015' },
+];
+
 export const JOURNEY = [
   { years: '2013 — 2020', place: 'Chapecó, BR', what: 'ERP, logistics and the first integrations' },
-  { years: '2020 — 2025', place: 'Chicago, US (remote)', what: 'Integration broker at Loadsmart' },
+  { years: '2020 — 2025', place: 'Chicago, US (remote)', what: 'Integration broker and first LLM app at Loadsmart' },
+  { years: '2025 — 2026', place: 'San Francisco, US (remote)', what: 'Agentic integration factory at Shippo' },
   { years: '2023 — now', place: 'Adelaide, AU', what: 'Master’s in ML, and home base' },
-  { years: '2025 — now', place: 'San Francisco, US (remote)', what: 'Integration platform at Shippo' },
 ];
 
 export const EDUCATION = [
-  { years: '2023 — 2025', school: 'Torrens University Australia', title: 'Master’s in Software Engineering', focus: 'Machine learning and neural networks' },
-  { years: '2019 — 2021', school: 'UNISINOS', title: 'Post-graduate in Software Engineering', focus: 'Architecture and agile' },
+  { years: '2023 — 2025', school: 'Torrens University Australia', title: 'Master’s in Software Engineering (Machine Learning)', focus: 'Neural networks in TensorFlow for sentiment analysis of raw text, plus classic ML algorithms' },
+  { years: '2019 — 2021', school: 'UNISINOS', title: 'Postgraduate in Software Engineering', focus: 'Architecture and agile' },
   { years: '2014 — 2017', school: 'UNOESC', title: 'Bachelor’s in Information Systems', focus: 'Computer science, programming marathons' },
 ];

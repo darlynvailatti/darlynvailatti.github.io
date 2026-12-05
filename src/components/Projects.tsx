@@ -6,7 +6,7 @@ export function Projects() {
     <section id="projects" className="section" aria-labelledby="projects-title">
       <div className="container">
         <div className="section-head">
-          <span className="eyebrow">02 / Projects</span>
+          <span className="eyebrow">03 / Projects</span>
           <h2 id="projects-title" className="h2">Where hardware meets ML</h2>
           <p className="lede">Side projects built end to end — sensors, models and the software around them.</p>
         </div>

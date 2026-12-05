@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { EDUCATION, JOBS, PROFILE, PROJECTS } from '../data/content';
+import { AI_WORK, CERTIFICATIONS, EDUCATION, JOBS, PROFILE, PROJECTS, SKILLS } from '../data/content';
 import { RESUME_URL } from '../lib/links';
 import { loadScenes } from '../hooks/useScene';
 import { trackEvent } from '../analytics';
@@ -32,25 +32,33 @@ function openUrl(url: string) {
 function resumeJson() {
   const data = {
     name: PROFILE.fullName,
-    title: PROFILE.title,
+    title: `${PROFILE.title} · ${PROFILE.focus}`,
     location: PROFILE.location,
     email: PROFILE.email,
     links: { github: PROFILE.github, linkedin: PROFILE.linkedin },
     summary: PROFILE.intro,
-    experience: JOBS.map(({ company, role, location, website, start, end, bullets, tags }) => ({
-      company, role, location, website, start, end: end ?? 'present', highlights: bullets, stack: tags,
+    aiInProduction: AI_WORK.map(({ company, title, summary, flow, outcome }) => ({
+      company, title, summary, pipeline: flow.join(' → '), outcome: `${outcome.value} ${outcome.label}`,
+    })),
+    experience: JOBS.map(({ company, role, location, website, start, end, impact, bullets, tags }) => ({
+      company, role, location, website, start, end: end ?? 'present',
+      impact: impact ? `${impact.value} ${impact.label}` : undefined, highlights: bullets, stack: tags,
     })),
     projects: PROJECTS.map(({ title, years, description, tags, url }) => ({ title, years, description, stack: tags, url })),
+    skills: Object.fromEntries(SKILLS.map((s) => [s.group, s.items])),
     education: EDUCATION,
+    certificationsAndTalks: CERTIFICATIONS,
   };
   return JSON.stringify(data, null, 2);
 }
 
 const COMMANDS: Command[] = [
-  { id: 'work', group: 'NAVIGATE', glyph: '01', label: 'Experience', keywords: 'work jobs career', run: () => scrollToId('work') },
-  { id: 'projects', group: 'NAVIGATE', glyph: '02', label: 'Projects', keywords: 'side ml hardware', run: () => scrollToId('projects') },
-  { id: 'journey', group: 'NAVIGATE', glyph: '03', label: 'Journey and education', keywords: 'education degree masters', run: () => scrollToId('journey') },
-  { id: 'contact', group: 'NAVIGATE', glyph: '04', label: 'Contact', keywords: 'hire email', run: () => scrollToId('contact') },
+  { id: 'ai', group: 'NAVIGATE', glyph: '01', label: 'AI in production', keywords: 'llm agents agentic', run: () => scrollToId('ai') },
+  { id: 'work', group: 'NAVIGATE', glyph: '02', label: 'Experience', keywords: 'work jobs career', run: () => scrollToId('work') },
+  { id: 'projects', group: 'NAVIGATE', glyph: '03', label: 'Projects', keywords: 'side ml hardware', run: () => scrollToId('projects') },
+  { id: 'toolkit', group: 'NAVIGATE', glyph: '04', label: 'Toolkit and certifications', keywords: 'skills stack tech talks', run: () => scrollToId('toolkit') },
+  { id: 'journey', group: 'NAVIGATE', glyph: '05', label: 'Journey and education', keywords: 'education degree masters', run: () => scrollToId('journey') },
+  { id: 'contact', group: 'NAVIGATE', glyph: '06', label: 'Contact', keywords: 'hire email', run: () => scrollToId('contact') },
   { id: 'top', group: 'NAVIGATE', glyph: '↑', label: 'Back to top', keywords: 'home', run: () => scrollToId('top') },
   {
     id: 'copy-email', group: 'ACTIONS', glyph: '@', label: 'Copy email address', hint: PROFILE.email, keywords: 'contact mail',

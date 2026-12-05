@@ -14,7 +14,7 @@ export function Experience() {
       <div className="container">
         <div className="work-head">
           <div className="section-head" style={{ marginBottom: 0 }}>
-            <span className="eyebrow">01 / Experience</span>
+            <span className="eyebrow">02 / Experience</span>
             <h2 id="work-title" className="h2">
               A trace through {Math.floor(now - TIMELINE_START)} years of systems
             </h2>
@@ -114,6 +114,11 @@ function ExperiencePanel({ job, index, now }: { job: Job; index: number; now: nu
           <span className="panel__role">{job.role}</span>
         </div>
         <span className="panel__location">{job.location}</span>
+        {job.impact && (
+          <p className="panel__impact">
+            <strong>{job.impact.value}</strong> {job.impact.label}
+          </p>
+        )}
         <ul className="bullets">
           {job.bullets.map((b) => (
             <li key={b}>{b}</li>

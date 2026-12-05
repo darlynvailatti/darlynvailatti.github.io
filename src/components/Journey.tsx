@@ -5,7 +5,7 @@ export function Journey() {
     <section id="journey" className="section" aria-labelledby="journey-title">
       <div className="container">
         <div className="section-head">
-          <span className="eyebrow">03 / Journey</span>
+          <span className="eyebrow">05 / Journey</span>
           <h2 id="journey-title" className="h2">Brazil → the US → Australia</h2>
         </div>
         <ol className="stops">

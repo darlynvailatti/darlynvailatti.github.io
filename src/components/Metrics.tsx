@@ -14,6 +14,7 @@ export function Metrics() {
             </dt>
             <dd className="metric__value">{m.value}</dd>
             <dd className="metric__unit">{m.unit}</dd>
+            <dd className="metric__source">{m.source}</dd>
           </div>
         ))}
       </dl>

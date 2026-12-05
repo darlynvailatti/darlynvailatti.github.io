@@ -8,7 +8,7 @@ export function Contact({ shortcut }: { shortcut: string }) {
       <div className="container">
         <div className="contact">
           <div className="contact__copy">
-            <span className="eyebrow">04 / Contact</span>
+            <span className="eyebrow">06 / Contact</span>
             <h2 id="contact-title" className="h2 contact__title">
               Have a system that needs to talk to everything?
             </h2>
