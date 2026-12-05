@@ -6,7 +6,7 @@ Built with React, TypeScript and Vite. Each experience has a small [three.js](ht
 
 ## Run locally
 
-Requires Node.js 20 or newer.
+Requires Node.js 22.12+ (or 20.19+). With [nvm](https://github.com/nvm-sh/nvm), `nvm use` picks the right version from `.nvmrc`.
 
 ```bash
 npm install
