@@ -1,29 +1,43 @@
 import { useEffect, useRef, useState } from 'react';
-import { JOBS, type Job } from '../data/content';
+import { AI_WORK, CAREER_YEARS, JOBS, type Job } from '../data/content';
 import { useScene } from '../hooks/useScene';
 import { formatMonth, formatSpan, nowYears, toYears } from '../lib/time';
+import { LuArrowDown, LuCalendar, LuMapPin } from 'react-icons/lu';
+import { Logo, Tag } from './icons';
 
-const TIMELINE_START = toYears(JOBS[JOBS.length - 1].start);
+/**
+ * Experience scenes: isometric, framed to fit inside the right-hand column at 90% of it, so the box
+ * never clips them, zooming in about 8% as the panel crosses the middle of the screen.
+ */
+const SCENE_VIEW = { iso: true, zoom: { base: 0.9, swing: 0.08 } };
+
+/** On phones the scenes would render too small to read, so they are hidden (see global.css) and not mounted. */
+const PHONE = '(max-width: 720px)';
+
+function useIsPhone() {
+  const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia(PHONE).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE);
+    const on = () => setPhone(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  return phone;
+}
 
 export function Experience() {
   const now = nowYears();
-  const first = JOBS[JOBS.length - 1].start;
 
   return (
     <section id="work" className="section" aria-labelledby="work-title">
       <div className="container">
         <div className="work-head">
           <div className="section-head" style={{ marginBottom: 0 }}>
-            <span className="eyebrow">02 / Experience</span>
+            <span className="eyebrow">01 / Experience</span>
             <h2 id="work-title" className="h2">
-              A trace through {Math.floor(now - TIMELINE_START)} years of systems
+              A trace through {CAREER_YEARS} years of systems
             </h2>
           </div>
-          <p className="trace-meta" style={{ margin: 0 }}>
-            trace_id dv-career · {JOBS.length} spans
-            <br />
-            {first} → now · {formatSpan(TIMELINE_START, now)}
-          </p>
         </div>
         <ol className="panels">
           {JOBS.map((job, i) => (
@@ -36,7 +50,10 @@ export function Experience() {
 }
 
 function ExperiencePanel({ job, index, now }: { job: Job; index: number; now: number }) {
-  const { canvasRef, handle } = useScene(job.scene, 'scroll');
+  // Jobs with an AI case study link down to it, so the deep dive is one click away.
+  const caseStudy = AI_WORK.find((c) => c.company === job.company);
+  const phone = useIsPhone();
+  const { canvasRef, labelsRef, handle } = useScene<HTMLUListElement>(job.scene, 'scroll', { ...SCENE_VIEW, enabled: !phone });
   const panelRef = useRef<HTMLLIElement>(null);
   const [inView, setInView] = useState(false);
   const [engaged, setEngaged] = useState(false);
@@ -55,7 +72,7 @@ function ExperiencePanel({ job, index, now }: { job: Job; index: number; now: nu
     return () => io.disconnect();
   }, []);
 
-  // Hover or keyboard focus plays the scene through to the end.
+  // Hover or keyboard focus holds the scene fully built; leaving resumes its loop.
   const engage = () => {
     setEngaged(true);
     handle.current?.play();
@@ -67,9 +84,6 @@ function ExperiencePanel({ job, index, now }: { job: Job; index: number; now: nu
 
   const start = toYears(job.start);
   const end = job.end ? toYears(job.end) : now;
-  const total = now - TIMELINE_START;
-  const left = ((start - TIMELINE_START) / total) * 100;
-  const width = ((end - start) / total) * 100;
   const active = inView || engaged;
   const n = String(index).padStart(2, '0');
 
@@ -84,28 +98,18 @@ function ExperiencePanel({ job, index, now }: { job: Job; index: number; now: nu
         if (!e.currentTarget.contains(e.relatedTarget as Node)) release();
       }}
     >
-      <div className="scene" aria-hidden="true">
-        <canvas ref={canvasRef} />
-      </div>
-
       <div className="panel__span">
-        <span className="panel__span-label">
-          SPAN {n} · {formatSpan(start, end)}
-        </span>
+        <span className="panel__span-label">SPAN {n}</span>
+        <span className="panel__duration">{formatSpan(start, end)}</span>
         <span className="panel__dates">
+          <LuCalendar className="ic" aria-hidden="true" focusable="false" />
           {formatMonth(job.start)} — {formatMonth(job.end)}
         </span>
-        <div className="track" role="img" aria-label={`${formatMonth(job.start)} to ${formatMonth(job.end)} on a timeline from ${Math.floor(TIMELINE_START)} to today`}>
-          <div className="track__bar" style={{ left: `${left}%`, width: `${width}%` }} />
-        </div>
-        <div className="track__axis" aria-hidden="true">
-          <span>{Math.floor(TIMELINE_START)}</span>
-          <span>{Math.floor(now)}</span>
-        </div>
       </div>
 
       <div className="panel__body">
         <div className="panel__title">
+          <Logo name={job.company} size={36} />
           <h3 className="panel__company">
             <a href={job.website} target="_blank" rel="noopener noreferrer">
               {job.company}
@@ -113,7 +117,10 @@ function ExperiencePanel({ job, index, now }: { job: Job; index: number; now: nu
           </h3>
           <span className="panel__role">{job.role}</span>
         </div>
-        <span className="panel__location">{job.location}</span>
+        <span className="panel__location">
+          <LuMapPin className="ic" aria-hidden="true" focusable="false" />
+          {job.location}
+        </span>
         {job.impact && (
           <p className="panel__impact">
             <strong>{job.impact.value}</strong> {job.impact.label}
@@ -124,19 +131,32 @@ function ExperiencePanel({ job, index, now }: { job: Job; index: number; now: nu
             <li key={b}>{b}</li>
           ))}
         </ul>
+        {caseStudy && (
+          <a className="panel__case" href={`#ai-${caseStudy.id}`}>
+            Case study: {caseStudy.title}
+            <LuArrowDown className="ic" aria-hidden="true" focusable="false" />
+          </a>
+        )}
         <ul className="tags" aria-label="Technologies" style={{ margin: '6px 0 0', padding: 0, listStyle: 'none' }}>
           {job.tags.map((t) => (
-            <li key={t} className="tag">
-              {t}
-            </li>
+            <Tag key={t} name={t} as="li" />
           ))}
         </ul>
       </div>
 
-      <div className="panel__aside">
-        <span className="panel__caption">
-          fig.{n} — {job.figure}
-        </span>
+      {/* The scene lives in the right-hand column, so it never sits behind the text. */}
+      <div className="panel__aside" data-scene-frame aria-hidden="true">
+        <div className="scene">
+          <canvas ref={canvasRef} />
+          {/* Captions pinned to the scene's parts; decorative, since the bullets say the same. */}
+          <ul className="scene__labels" ref={labelsRef}>
+            {job.captions.map((c) => (
+              <li key={c} className="scene__label">
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </li>
   );
