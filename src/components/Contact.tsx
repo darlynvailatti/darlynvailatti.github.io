@@ -1,6 +1,8 @@
 import { PROFILE } from '../data/content';
 import { RESUME_URL, SELFIE_URL } from '../lib/links';
 import { trackEvent } from '../analytics';
+import { LuArrowUpRight, LuDownload, LuMail } from 'react-icons/lu';
+import { GithubIcon, LinkedinIcon } from './icons';
 
 export function Contact({ shortcut }: { shortcut: string }) {
   return (
@@ -8,7 +10,7 @@ export function Contact({ shortcut }: { shortcut: string }) {
       <div className="container">
         <div className="contact">
           <div className="contact__copy">
-            <span className="eyebrow">06 / Contact</span>
+            <span className="eyebrow">07 / Contact</span>
             <h2 id="contact-title" className="h2 contact__title">
               Have a system that needs to talk to everything?
             </h2>
@@ -17,6 +19,7 @@ export function Contact({ shortcut }: { shortcut: string }) {
               <div>
                 <div style={{ fontSize: 14, color: 'var(--muted)' }}>Write to me directly</div>
                 <a className="contact__email" href={`mailto:${PROFILE.email}`} onClick={() => trackEvent('contact', 'click', 'email')}>
+                  <LuMail className="ic" aria-hidden="true" focusable="false" />
                   {PROFILE.email}
                 </a>
               </div>
@@ -24,12 +27,17 @@ export function Contact({ shortcut }: { shortcut: string }) {
           </div>
           <div className="contact__actions">
             <a className="btn" href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('contact', 'click', 'linkedin')}>
-              LinkedIn ↗
+              <LinkedinIcon className="ic" aria-hidden="true" focusable="false" />
+              LinkedIn
+              <LuArrowUpRight className="ic ic--sm" aria-hidden="true" focusable="false" />
             </a>
             <a className="btn" href={PROFILE.github} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('contact', 'click', 'github')}>
-              GitHub ↗
+              <GithubIcon className="ic" aria-hidden="true" focusable="false" />
+              GitHub
+              <LuArrowUpRight className="ic ic--sm" aria-hidden="true" focusable="false" />
             </a>
             <a className="btn btn--primary" href={RESUME_URL} download="Darlyn-Vailatti-Resume.pdf" onClick={() => trackEvent('contact', 'download', 'resume')}>
+              <LuDownload className="ic" aria-hidden="true" focusable="false" />
               Resume (PDF)
             </a>
           </div>

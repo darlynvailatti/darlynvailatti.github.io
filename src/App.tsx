@@ -3,6 +3,7 @@ import { Nav } from './components/Nav';
 import { Hero } from './components/Hero';
 import { Metrics } from './components/Metrics';
 import { AiWork } from './components/AiWork';
+import { Education } from './components/Education';
 import { Toolkit } from './components/Toolkit';
 import { Experience } from './components/Experience';
 import { Projects } from './components/Projects';
@@ -41,15 +42,16 @@ export default function App() {
 
   return (
     <>
-      <a className="skip-link" href="#ai">Skip to content</a>
+      <a className="skip-link" href="#work">Skip to content</a>
       <Nav onOpenPalette={() => setPaletteOpen(true)} shortcut={SHORTCUT_LABEL} />
       <main>
         <Hero />
         <Metrics />
-        <AiWork />
         <Experience />
-        <Projects />
+        <AiWork />
+        <Education />
         <Toolkit />
+        <Projects />
         <Journey />
         <Contact shortcut={SHORTCUT_LABEL} />
       </main>

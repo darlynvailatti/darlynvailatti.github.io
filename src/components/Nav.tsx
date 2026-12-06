@@ -16,10 +16,11 @@ export function Nav({ onOpenPalette, shortcut }: NavProps) {
           <span>{PROFILE.handle}</span>
         </a>
         <nav className="nav__links hide-sm" aria-label="Sections">
-          <a href="#ai">AI work</a>
           <a href="#work">Experience</a>
-          <a href="#projects">Projects</a>
+          <a href="#ai">AI work</a>
+          <a href="#education">Education</a>
           <a href="#toolkit">Toolkit</a>
+          <a href="#projects">Projects</a>
           <a href="#contact">Contact</a>
         </nav>
         <div className="nav__actions">

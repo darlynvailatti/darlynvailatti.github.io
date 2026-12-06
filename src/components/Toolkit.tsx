@@ -1,4 +1,5 @@
-import { CERTIFICATIONS, SKILLS } from '../data/content';
+import { SKILLS } from '../data/content';
+import { SKILL_GROUP_ICONS, Tag } from './icons';
 
 export function Toolkit() {
   return (
@@ -10,29 +11,22 @@ export function Toolkit() {
         </div>
         <div className="toolkit">
           <div className="skills">
-            {SKILLS.map((s) => (
-              <div className="skills__group" key={s.group}>
-                <h3 className="skills__title">{s.group}</h3>
-                <ul className="tags" style={{ margin: 0, padding: 0, listStyle: 'none' }}>
-                  {s.items.map((item) => (
-                    <li key={item} className="tag">{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <div className="certs">
-            <h3 className="skills__title">Certifications & talks</h3>
-            <ul className="certs__list">
-              {CERTIFICATIONS.map((c) => (
-                <li key={c.title}>
-                  <span className="certs__name">{c.title}</span>
-                  <span className="certs__meta">
-                    {c.issuer} · {c.date}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            {SKILLS.map((s) => {
+              const GroupIcon = SKILL_GROUP_ICONS[s.group];
+              return (
+                <div className="skills__group" key={s.group}>
+                  <h3 className="skills__title">
+                    {GroupIcon && <GroupIcon className="ic skills__icon" aria-hidden="true" focusable="false" />}
+                    {s.group}
+                  </h3>
+                  <ul className="tags" style={{ margin: 0, padding: 0, listStyle: 'none' }}>
+                    {s.items.map((item) => (
+                      <Tag key={item} name={item} as="li" />
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
